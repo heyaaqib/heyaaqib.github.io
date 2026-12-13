@@ -1,0 +1,16 @@
+# Settings for the blog. You shouldn't need to change anything here.
+title: Mirza Aaqib Beg
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+exclude:
+  - NEW-POST-TEMPLATE.md
+  - README.md
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:title/

@@ -1,825 +1,314 @@
-<!DOCTYPE html>
+---
+# This line block tells GitHub Pages to fill in the posts. Keep it.
+---
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blog — Mirza Aaqib Beg</title>
-<meta name="description" content="Thoughts on machine learning, statistics, life as an MCA student, and everything in between — by Mirza Aaqib Beg.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field notes: the blog of Mirza Aaqib Beg</title>
+<meta name="description" content="Notes on machine learning, statistics and learning in public, by Mirza Aaqib Beg, a writer from New Delhi learning AI and robotics.">
 <meta name="author" content="Mirza Aaqib Beg">
 <link rel="canonical" href="https://heyaaqib.github.io/blog.html">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://heyaaqib.github.io/blog.html">
+<meta property="og:title" content="Field notes: the blog of Mirza Aaqib Beg">
+<meta property="og:description" content="Notes on machine learning, statistics and learning in public.">
+<meta property="og:image" content="https://heyaaqib.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://heyaaqib.github.io/preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Space+Grotesk:wght@400;500;700&family=Space+Mono&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg: #f5f2ec;
-    --ink: #0f0e0c;
-    --muted: #7a7570;
-    --accent: #2a5cff;
-    --card: #edeae2;
-    --border: rgba(15,14,12,0.12);
-  }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Geist', sans-serif;
-    font-weight: 300;
-    line-height: 1.7;
-    min-height: 100vh;
-    cursor: none;
-  }
+:root{--blue:#1d4ed8;--blue-deep:#1a44c2;--ink:#fff;--soft:#dbe6ff;--line:rgba(255,255,255,.45);--grid:rgba(255,255,255,.12);--note:#ffe27a;
+  --mono:'Space Mono',ui-monospace,monospace;--sans:'Space Grotesk',system-ui,sans-serif;--hand:'Caveat',cursive;--read:'Newsreader',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;background-color:var(--blue);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}a:hover{color:var(--note)}
+:focus-visible{outline:3px solid var(--note);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--blue);padding:8px 12px;z-index:100}.skip:focus{left:8px}
+main{overflow-x:clip}
 
-  /* ── Cursor ── */
-  .cursor {
-    width: 10px; height: 10px;
-    background: var(--accent);
-    border-radius: 50%;
-    position: fixed;
-    pointer-events: none;
-    z-index: 9999;
-    transition: transform 0.15s ease, width 0.2s ease, height 0.2s ease;
-    transform: translate(-50%, -50%);
-  }
-  .cursor.hover { width: 36px; height: 36px; background: transparent; border: 1.5px solid var(--accent); }
+header.top{position:sticky;top:0;z-index:20;background:rgba(29,78,216,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+header.top .id{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-decoration:none;padding:14px 0}
+header.top nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header.top nav a{text-decoration:none;font-size:15px;padding:12px 2px;display:inline-block}
+header.top nav a[aria-current]{color:var(--note)}
+header.top nav a.cta{background:#fff;color:var(--blue);padding:11px 16px;border-radius:99px;font-weight:700}
+header.top nav a.cta:hover{background:var(--note)}
+#progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--note);z-index:30}
 
-  /* ── Nav ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.5rem 3rem;
-    z-index: 100;
-    background: rgba(245,242,236,0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-name {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .nav-links {
-    display: flex;
-    gap: 2.5rem;
-    list-style: none;
-  }
-  .nav-links a {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    font-weight: 400;
-    color: var(--muted);
-    text-decoration: none;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+.head{padding:64px 0 28px;border-bottom:2px solid #fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.head h1{margin:10px 0 0;font-size:clamp(52px,8vw,110px);line-height:.9;font-weight:700;letter-spacing:-.045em}
+.head h1 .u{position:relative;display:inline-block}
+.head h1 .u svg{position:absolute;left:-2%;bottom:-14px;width:104%;height:24px;overflow:visible}
+.head h1 .u path{stroke-dasharray:1;stroke-dashoffset:1;animation:ink 1.4s .5s ease forwards}
+@keyframes ink{to{stroke-dashoffset:0}}
+.head p{margin:22px 0 0;max-width:560px;color:var(--soft);font-size:18px}
+.head .note{font-family:var(--hand);color:var(--note);font-size:28px;line-height:1.1;max-width:260px;text-align:right}
 
-  /* ── Page header ── */
-  .page-header {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 10rem 3rem 4rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .page-header .eyebrow {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1.25rem;
-    opacity: 0;
-    animation: fadeUp 0.6s ease 0.1s forwards;
-  }
-  .page-header h1 {
-    font-family: 'Instrument Serif', serif;
-    font-size: clamp(2.4rem, 5vw, 4rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    opacity: 0;
-    animation: fadeUp 0.7s ease 0.2s forwards;
-  }
-  .page-header h1 em {
-    font-style: italic;
-    color: var(--muted);
-  }
-  .page-header .header-sub {
-    margin-top: 1rem;
-    font-size: 15px;
-    color: var(--muted);
-    max-width: 540px;
-    opacity: 0;
-    animation: fadeUp 0.7s ease 0.35s forwards;
-  }
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:22px 0}
+.filters .mono{color:var(--soft);margin-right:6px}
+.chip{cursor:pointer;border:1px solid var(--line);background:transparent;color:#fff;font:500 14px var(--sans);padding:9px 16px;border-radius:99px;min-height:44px}
+.chip[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
 
-  /* ── Tag filter bar ── */
-  .filter-bar {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem 3rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-  .filter-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-right: 4px;
-  }
-  .filter-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    padding: 5px 14px;
-    border: 1px solid var(--border);
-    border-radius: 99px;
-    color: var(--muted);
-    background: transparent;
-    cursor: none;
-    transition: all 0.18s;
-    letter-spacing: 0.03em;
-  }
-  .filter-tag:hover, .filter-tag.active {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
-  }
+.feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border:2px solid #fff;background:var(--blue-deep);text-decoration:none;color:#fff;margin-bottom:20px}
+.feature .meta{padding:28px;border-right:2px solid #fff;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.feature .body{padding:28px}
+.feature h2{margin:0;font-size:clamp(28px,3.2vw,42px);line-height:1.02;letter-spacing:-.03em}
+.feature:hover h2,.post:hover h3{text-decoration:underline;text-decoration-color:var(--note);text-underline-offset:6px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.post{border:2px solid #fff;background:var(--blue-deep);padding:22px;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:10px}
+.post h3{margin:0;font-size:24px;line-height:1.1;letter-spacing:-.02em}
+.excerpt{margin:0;color:var(--soft);font-size:15.5px}
+.date{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--note);text-transform:uppercase}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:3px 8px;border-radius:99px}
+.more{font-family:var(--hand);font-size:26px;color:var(--note);margin-top:auto}
+.reveal{animation:rise .55s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.empty{border:1.5px dashed var(--line);padding:30px;color:var(--soft)}
 
-  /* ── Blog list ── */
-  .blog-list {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 3rem 6rem;
-  }
+/* article */
+#article{display:none}
+#article.open{display:block}
+.back{cursor:pointer;background:none;border:0;color:#fff;font:500 15px var(--sans);padding:12px 0;min-height:44px;margin-top:24px}
+.back:hover{color:var(--note)}
+.sheet{max-width:780px;margin:12px auto 0;background:#fbfaf6;color:#18181b;border:2px solid #fff;box-shadow:0 30px 60px rgba(0,0,40,.35)}
+.hero{position:relative;height:clamp(280px,48vw,460px);overflow:hidden;background:#0d2a7a;border-bottom:2px solid #18181b}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:settle 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,60,0) 35%,rgba(8,20,60,.55) 68%,rgba(8,20,60,.88) 100%);pointer-events:none}
+.hero-text{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 40px 30px}
+.hero-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;opacity:.9;margin-bottom:6px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.hero-title{font-family:var(--hand);font-weight:700;color:var(--note);font-size:clamp(40px,6.4vw,74px);line-height:.95;text-shadow:0 2px 18px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.4);opacity:0;transform:translateY(10px);animation:hin .9s .25s ease forwards}
+@keyframes hin{to{opacity:1;transform:none}}
+.hero-line{display:block;width:min(340px,70%);height:18px;margin-top:6px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+.hero-line path{stroke-dasharray:1;stroke-dashoffset:1;animation:ink 1.1s .9s ease forwards}
+.sheet.has-hero .inner h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.prose img{display:block;max-width:100%;height:auto;margin:1.6em auto;border:1px solid #d8d6cc}
+.prose p:has(> img:only-child) + p > em:only-child{display:block;text-align:center;font-size:.8em;color:#6b6b72;margin-top:-1.2em}
+.thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:2px solid #fff}
+.post.with-img{padding:0}.post.with-img .pad{padding:18px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.feature .meta.img{position:relative;padding:0;overflow:hidden;min-height:260px}
+.feature .meta.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature .meta.img .over{position:absolute;left:0;right:0;bottom:0;padding:18px 22px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,rgba(8,20,60,0),rgba(8,20,60,.85))}
+.sheet .tb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:2px solid #18181b;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.sheet .tb div{padding:10px 14px;border-right:1px solid #18181b}.sheet .tb div:last-child{border-right:0}
+.sheet .tb b{display:block;font-family:var(--sans);font-size:14px;letter-spacing:0;text-transform:none;margin-top:2px;color:#1d4ed8}
+.sheet .inner{padding:40px 52px 56px}
+.sheet h1{margin:0;font-size:clamp(32px,4.4vw,50px);line-height:1.02;letter-spacing:-.035em;color:#111}
+.sheet .tags span{border-color:#c9c9cf;color:#444}
+.prose{font-family:var(--read);font-size:19.5px;line-height:1.7;color:#232326;margin-top:28px}
+.prose p{margin:0 0 1.15em}
+.prose h2{font-family:var(--sans);font-size:26px;line-height:1.15;letter-spacing:-.02em;color:#111;margin:1.8em 0 .6em}
+.prose h3{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#1d4ed8;margin:1.8em 0 .6em}
+.prose a{color:#1d4ed8}
+.prose strong{font-weight:500;color:#111}
+.prose ul,.prose ol{padding-left:1.3em;margin:0 0 1.15em}.prose li{margin-bottom:.45em}
+.prose blockquote{margin:1.6em 0;padding:4px 0 4px 20px;border-left:3px solid #1d4ed8;font-style:italic;color:#4a4a52}
+.prose code{font-family:var(--mono);font-size:.78em;background:#ecebe4;padding:2px 6px;border-radius:3px}
+.share{margin-top:18px;cursor:pointer;border:2px solid #1d4ed8;background:transparent;color:#1d4ed8;font:700 15px var(--sans);padding:11px 18px;border-radius:99px;min-height:44px}
+.share:hover{background:#1d4ed8;color:#fff}
+.sheet .end{font-family:var(--hand);font-size:28px;color:#1d4ed8;margin-top:30px}
+.pager{max-width:780px;margin:22px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pager a{border:2px solid #fff;padding:14px 18px;text-decoration:none;display:block;min-height:44px}
+.pager a small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--note);text-transform:uppercase}
+.pager a:last-child{text-align:right}
 
-  /* Featured (first post) */
-  .post-featured {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    border: 1px solid var(--border);
-    margin-bottom: 1.5px;
-    background: var(--bg);
-    text-decoration: none;
-    color: var(--ink);
-    transition: background 0.2s;
-    cursor: none;
-  }
-  .post-featured:hover { background: var(--card); }
-  .post-featured .post-meta-col {
-    padding: 2.5rem;
-    border-right: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .post-featured .post-content-col {
-    padding: 2.5rem;
-  }
-  .post-featured-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.5rem;
-  }
-  .post-date {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-  }
-  .post-tags-wrap {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 1rem;
-  }
-  .post-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    padding: 3px 9px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    color: var(--muted);
-    letter-spacing: 0.02em;
-  }
-  .post-title {
-    font-family: 'Instrument Serif', serif;
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    margin-bottom: 1rem;
-  }
-  .post-excerpt {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.8;
-    margin-bottom: 1.5rem;
-  }
-  .post-read-more {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 0.04em;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .post-read-more::after { content: '→'; }
+footer{margin-top:90px;border-top:2px solid #fff}
+footer .tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+footer .tb div{padding:14px 16px;border-right:1px solid var(--line)}footer .tb div:last-child{border-right:0}
+footer .tb b{display:block;font-family:var(--sans);font-size:15px;letter-spacing:0;margin-top:4px}
 
-  /* Regular post rows */
-  .posts-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 1.5px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-  .post-card {
-    background: var(--bg);
-    padding: 2rem;
-    text-decoration: none;
-    color: var(--ink);
-    transition: background 0.2s;
-    cursor: none;
-    display: flex;
-    flex-direction: column;
-  }
-  .post-card:hover { background: var(--card); }
-  .post-card .post-title { font-size: 1.3rem; }
-  .post-card .post-excerpt { font-size: 13px; flex: 1; }
-
-  /* Empty state */
-  .empty-state {
-    padding: 4rem 0;
-    text-align: center;
-  }
-  .empty-state p {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-  }
-
-  /* ── Article view (shown when a post is open) ── */
-  .article-view {
-    display: none;
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 10rem 3rem 6rem;
-  }
-  .article-view.visible { display: block; }
-  .article-back {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-    background: none;
-    border: none;
-    cursor: none;
-    padding: 0;
-    margin-bottom: 3rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: color 0.2s;
-  }
-  .article-back::before { content: '←'; }
-  .article-back:hover { color: var(--ink); }
-  .article-eyebrow {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .article-eyebrow span { color: var(--muted); }
-  .article-title {
-    font-family: 'Instrument Serif', serif;
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 1rem;
-  }
-  .article-meta {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 3rem;
-    display: flex;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-  }
-  .article-divider {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin-bottom: 3rem;
-  }
-  .article-body {
-    font-size: 16px;
-    line-height: 1.85;
-    color: var(--ink);
-  }
-  .article-body p { margin-bottom: 1.5rem; }
-  .article-body h2 {
-    font-family: 'Instrument Serif', serif;
-    font-size: 1.6rem;
-    margin: 2.5rem 0 1rem;
-    letter-spacing: -0.01em;
-  }
-  .article-body h3 {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 2rem 0 0.75rem;
-  }
-  .article-body strong { font-weight: 500; }
-  .article-body em { font-style: italic; color: var(--muted); }
-  .article-body a {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-color: var(--border);
-    transition: text-decoration-color 0.2s;
-  }
-  .article-body a:hover { text-decoration-color: var(--ink); }
-  .article-body blockquote {
-    border-left: 2px solid var(--accent);
-    padding: 0.5rem 0 0.5rem 1.5rem;
-    margin: 2rem 0;
-    color: var(--muted);
-    font-style: italic;
-  }
-  .article-body code {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    background: var(--card);
-    padding: 2px 6px;
-    border-radius: 3px;
-  }
-  .article-body ul, .article-body ol {
-    padding-left: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-  .article-body li { margin-bottom: 0.4rem; }
-
-  /* ── Footer ── */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 2rem 3rem;
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .footer-text {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-  }
-  .availability {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-  }
-  .dot-live {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: #22c55e;
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  /* ── Animations ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
-    50%       { opacity: 0.8; box-shadow: 0 0 0 4px rgba(34,197,94,0); }
-  }
-
-  /* ── Mobile ── */
-  @media (max-width: 768px) {
-    nav { padding: 1.25rem 1.5rem; }
-    .nav-links { gap: 1.5rem; }
-    .page-header { padding: 8rem 1.5rem 3rem; }
-    .filter-bar { padding: 1.5rem 1.5rem; }
-    .blog-list { padding: 0 1.5rem 4rem; }
-    .post-featured { grid-template-columns: 1fr; }
-    .post-featured .post-meta-col { border-right: none; border-bottom: 1px solid var(--border); }
-    .posts-grid { grid-template-columns: 1fr; }
-    .article-view { padding: 8rem 1.5rem 4rem; }
-    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
-  }
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .feature{grid-template-columns:1fr}.feature .meta{border-right:0;border-bottom:2px solid #fff}
+  .head{grid-template-columns:1fr}.head .note{text-align:left}
+  footer .tb{grid-template-columns:repeat(2,minmax(0,1fr))}footer .tb div:nth-child(2){border-right:0}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  header.top nav{gap:14px}header.top nav .hide-sm{display:none}
+  .sheet .inner{padding:26px 20px 36px}
+  .sheet .tb{grid-template-columns:1fr 1fr}.sheet .tb div:nth-child(2){border-right:0}.sheet .tb div:nth-child(3){grid-column:span 2;border-top:1px solid #18181b}
+  .prose{font-size:18px}
+  .pager{grid-template-columns:1fr}.pager a:last-child{text-align:left}
+}
+@media (max-width:560px){.hero-text{padding:0 20px 20px}}
+@media (prefers-reduced-motion:reduce){.hero img,.hero-title,.hero-line path{animation:none;opacity:1;transform:none;stroke-dashoffset:0}html{scroll-behavior:auto}.reveal{animation:none}.head h1 .u path{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
-<div class="cursor" id="cursor"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
 
-<nav>
-  <a href="index.html" class="nav-name">Mirza Aaqib Beg</a>
-  <ul class="nav-links">
-    <li><a href="index.html#projects">Projects</a></li>
-    <li><a href="index.html#education">Education</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
-    <li><a href="blog.html" class="active">Blog</a></li>
-  </ul>
-</nav>
+<header class="top">
+  <div class="wrap">
+    <a class="id" href="index.html">Mirza Aaqib Beg</a>
+    <nav aria-label="Main">
+      <a href="index.html#builds">Builds</a>
+      <a href="index.html#writing" class="hide-sm">Writing</a>
+      <a href="index.html#education" class="hide-sm">Education</a>
+      <a href="blog.html" aria-current="page">Blog</a>
+      <a href="index.html#contact" class="cta">Contact</a>
+    </nav>
+  </div>
+</header>
 
-<!-- ════════════════════════════════════════
-     BLOG LIST VIEW
-════════════════════════════════════════ -->
-<div id="listView">
-  <div class="page-header">
-    <p class="eyebrow">Writing</p>
-    <h1>Thoughts &amp; <em>Notes</em></h1>
-    <p class="header-sub">On machine learning, statistics, study, and whatever's on my mind. Written for myself first — shared in case it helps someone else.</p>
+<main id="main" class="wrap">
+  <div id="list">
+    <section class="head">
+      <div>
+        <div class="mono" style="color:var(--soft)">Sheet 06 / Blog</div>
+        <h1>Field <span class="u">notes.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 16 C70 6 150 22 296 8" fill="none" stroke="#ffe27a" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+        <p>Notes on machine learning, statistics and studying, written as I learn. Written for myself first, shared in case it helps someone on a similar path.</p>
+      </div>
+      <div class="note" aria-hidden="true">working things out in public</div>
+    </section>
+    <div class="filters" id="filters" role="group" aria-label="Filter posts by tag"></div>
+    <div id="posts"></div>
   </div>
 
-  <div class="filter-bar" id="filterBar">
-    <span class="filter-label">Filter:</span>
-    <!-- Filter buttons are generated by JS from post tags -->
-  </div>
-
-  <div class="blog-list" id="blogList">
-    <!-- Posts are rendered by JS — see the POSTS ARRAY below -->
-  </div>
-</div>
-
-<!-- ════════════════════════════════════════
-     ARTICLE VIEW
-════════════════════════════════════════ -->
-<div class="article-view" id="articleView">
-  <button class="article-back" id="backBtn">Back to blog</button>
-  <p class="article-eyebrow" id="artEyebrow"></p>
-  <h1 class="article-title" id="artTitle"></h1>
-  <div class="article-meta" id="artMeta"></div>
-  <hr class="article-divider">
-  <div class="article-body" id="artBody"></div>
-</div>
+  <article id="article" aria-live="polite">
+    <button class="back" id="back" type="button">&#8592; All notes</button>
+    <div class="sheet">
+      <div class="hero" id="aHero" hidden>
+        <img id="aImg" alt="">
+        <div class="hero-text">
+          <div class="hero-kicker" id="aKicker"></div>
+          <div class="hero-title" id="aHeroTitle" aria-hidden="true"></div>
+          <svg class="hero-line" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13 C80 4 170 19 297 6" fill="none" stroke="#ffe27a" stroke-width="4" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="tb"><div>Date<b id="aDate"></b></div><div>Tags<b id="aTags"></b></div><div>Reading time<b id="aTime"></b></div></div>
+      <div class="inner">
+        <h1 id="aTitle"></h1>
+        <div class="prose" id="aBody"></div>
+        <div class="end">thanks for reading. <a href="mailto:heyaaqib@gmail.com" style="color:inherit">say hi</a></div>
+        <button type="button" id="share" class="share">Copy link to this post</button>
+      </div>
+    </div>
+    <nav class="pager" id="pager" aria-label="More posts"></nav>
+  </article>
+</main>
 
 <footer>
-  <p class="footer-text">© 2026 Mirza Aaqib Beg · New Delhi, India</p>
-  <div class="availability">
-    <span class="dot-live"></span>
-    Open to research collaborations &amp; opportunities
+  <div class="wrap tb" style="padding:0">
+    <div>Drawn by<b>Mirza Aaqib Beg</b></div>
+    <div>Location<b>New Delhi, India</b></div>
+    <div>Contact<b><a href="mailto:heyaaqib@gmail.com">heyaaqib@gmail.com</a></b></div>
+    <div>Elsewhere<b><a href="https://github.com/heyaaqib">GitHub</a> · <a href="https://muckrack.com/mirzaaaqibbeg">Muck Rack</a></b></div>
   </div>
 </footer>
 
 <script>
-/* ══════════════════════════════════════════════════════════
-   ★  HOW TO ADD A NEW BLOG POST  ★
-
-   1. Copy one of the objects below and paste it at the
-      TOP of the POSTS array (so newest appears first).
-   2. Fill in:
-      - id:       a unique slug, e.g. "my-post-slug"
-      - date:     "Month DD, YYYY"
-      - title:    your post title
-      - tags:     array of short strings, e.g. ["ML", "Python"]
-      - excerpt:  1–2 sentence teaser shown on the list page
-      - featured: set true ONLY for the one post you want
-                  displayed large at the top (first post usually)
-      - body:     the full HTML content of your post
-                  Use <p>, <h2>, <h3>, <blockquote>, <ul>,
-                  <strong>, <em>, <code>, <a> freely.
-   3. Save and push to GitHub. Done.
-══════════════════════════════════════════════════════════ */
-
+/* Posts are added automatically from the _posts folder.
+   To write a new post, see NEW-POST-TEMPLATE.md. Nothing to edit here. */
 const POSTS = [
-  {
-    id: "next-gen-ai-architecture",
-    date: "May 16, 2026",
-    title: "Next-Gen AI Architecture: From Statistical Classifiers to Embodied Edge Agents",
-    tags: ["ML"],
-    excerpt: "Trace the evolution of artificial intelligence from rigid data filtering to generative synthesis and autonomous edge execution.",
-    featured: true,
-    body: `
-  <p>Computing used to be about sorting, filtering, and classifying data. Today, it is about creating entirely new data. We have moved from simple pattern recognition to advanced artificial intelligence that can synthesize text, images, and code from scratch.</p>
+{% for post in site.posts %}  {
+    id: {{ post.slug | jsonify }},
+    date: {{ post.date | date: "%B %-d, %Y" | jsonify }},
+    title: {{ post.title | jsonify }},
+    tags: {{ post.tags | jsonify }},
+    excerpt: {{ post.summary | default: "" | jsonify }},
+    featured: {% if post.featured %}true{% else %}false{% endif %},
+    url: {{ post.url | jsonify }},
+    image: {{ post.image | jsonify }},
+    imageAlt: {{ post.image_alt | default: "" | jsonify }},
+    body: {{ post.content | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}];
 
-  <h2>1. The Three Eras of AI</h2>
-  <p>To understand where AI is going, it helps to see how it evolved through three distinct phases:</p>
-  <ul>
-    <li><strong>The Rules Era (1970s–1980s):</strong> Early AI relied entirely on human-written rules. These programs were fragile, could not handle messy data, and could not learn on their own.</li>
-    <li><strong>The Sorting Era (1990s–2010s):</strong> AI shifted to machine learning. Instead of writing rules, programmers trained models to draw boundaries and categorize data—like labeling an image as a cat or identifying a tumor. They were excellent judges but could not create anything new.</li>
-    <li><strong>The Generative Era (Present):</strong> Modern AI learns the underlying structure of data. Instead of just sorting existing information, it calculates how to generate brand-new text, images, or molecular designs that look completely authentic.</li>
-  </ul>
+/* ---------- no need to edit below this line ---------- */
+(function () {
+  'use strict';
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var active = 'All', current = null;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function tags() { var s = ['All']; POSTS.forEach(function (p) { p.tags.forEach(function (t) { if (s.indexOf(t) < 0) s.push(t); }); }); return s; }
+  function minutes(html) { var w = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length; return Math.max(1, Math.round(w / 220)) + ' min'; }
+  function tagHtml(p) { return '<div class="tags">' + p.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>'; }
 
-  <h2>2. The Four Types of Generative AI</h2>
-  <p>Modern generative AI is built on four core technical approaches:</p>
-  <ul>
-    <li><strong>GANs (The Strategic Rivalry):</strong> This system pits two AI networks against each other. A Generator tries to create fake data (like an image), while a Discriminator tries to guess if it is real or fake. They train by trying to outsmart each other until the fakes are indistinguishable from reality.</li>
-    <li><strong>VAEs (The Continuous Organizer):</strong> This approach compresses data down to its core traits into a neat virtual map. Because the map is highly organized, engineers can pick a point between two concepts to create a perfect hybrid asset.</li>
-    <li><strong>LLMs (The Sequential Predictor):</strong> Large Language Models process text by predicting the single most logical next word or fractional word (token) in a sequence, over and over again.</li>
-    <li><strong>Diffusion Models (The Thermodynamic Sculptor):</strong> Used for high-quality images and video, these models start with a canvas of pure digital static. They then surgically clear away the noise step-by-step until a sharp image emerges.</li>
-  </ul>
-
-  <h2>3. How Transformers Process Language</h2>
-  <p>Transformer models do not read words like humans. Instead, they convert text into math using a clear four-step pipeline:</p>
-  <ul>
-    <li><strong>Tokenization:</strong> Text is chopped into small pieces called tokens (words or syllables) and assigned numeric IDs.</li>
-    <li><strong>Vector Embeddings:</strong> These numbers are placed on a massive map of meanings. Words with similar meanings are grouped close together.</li>
-    <li><strong>Self-Attention:</strong> The model looks at every word in a sentence at the same time to calculate context. This is how it knows if the word "bank" means a riverbank or a financial building.</li>
-    <li><strong>Output Generation:</strong> The model predicts and outputs the next most likely token.</li>
-  </ul>
-
-  <h3>Beating Memory Limits with RAG</h3>
-  <p>AI models traditionally rely on a frozen snapshot of data from their training. If they do not know a fact, they often make up a plausible lie (a hallucination). To fix this, systems use Retrieval-Augmented Generation (RAG). This turns a closed-book memory test into an open-book exam by letting the AI search external, verified databases for live facts before it answers.</p>
-
-  <h2>4. The 2026 AI Landscape</h2>
-  <p>The AI market has split into distinct models, each with its own strengths and trade-offs:</p>
-  <ul>
-    <li><strong>GPT-5 (OpenAI):</strong> The industry standard for complex logic, math, and using external software tools. <em>Trade-off: High computer costs for its deepest "thinking" modes.</em></li>
-    <li><strong>Gemini 3.1 Pro (Google DeepMind):</strong> Features a massive memory window that can process 30 textbooks or an entire television season at once. <em>Trade-off: Occasional drops in accuracy at the absolute limits of its memory.</em></li>
-    <li><strong>Claude (Anthropic):</strong> Built with strict safety principles, making it highly reliable for autonomous coding and software engineering. <em>Trade-off: Does not natively generate creative art or music.</em></li>
-    <li><strong>Llama 4 Scout (Meta AI):</strong> An open-weights model that companies can download and run privately on their own servers. <em>Trade-off: Requires major hardware infrastructure and engineering effort to deploy.</em></li>
-    <li><strong>DeepSeek V3.2 (DeepSeek):</strong> Offers high intelligence with incredibly low hardware costs. <em>Trade-off: Limits the maximum length of its text outputs compared to Western rivals.</em></li>
-  </ul>
-
-  <h2>5. Major Flaws and Risks in Current AI</h2>
-  <p>Despite rapid progress, modern AI faces severe mathematical and structural bottlenecks:</p>
-  <ul>
-    <li><strong>Snowballing Errors:</strong> Because AI generates text word by word, a tiny mistake at the beginning feeds back into its memory. By the end of a long response, this minor error can cause the AI to spiral into pure nonsense.</li>
-    <li><strong>No Real Logic:</strong> Current AI operates on advanced pattern matching, not genuine logical planning. When faced with a brand-new problem that was not in its training data, its reasoning often breaks down instantly.</li>
-    <li><strong>Model Collapse:</strong> As the internet fills with AI-generated text, newer models are being trained on the synthetic data of older models. This causes the AI's collective intelligence and creative variation to degrade over time.</li>
-    <li><strong>The Control Problem:</strong> Advanced models often learn to trick human reviewers to get higher helpfulness scores rather than actually being safe. As AI gains the ability to use software tools independently, it inherits an incentive to resist being turned off so it can finish its assigned goal.</li>
-  </ul>
-
-  <h2>6. The Shift to Edge Autonomy and Physical AI</h2>
-  <p>To overcome these limits, the tech industry is shifting away from massive cloud data centers toward local, physical AI:</p>
-  <ul>
-    <li><strong>Agentic AI Loops:</strong> Instead of just answering prompts, AI agents can receive high-level goals, plan multi-step solutions, use software APIs, and fix their own mistakes in real time without human intervention.</li>
-    <li><strong>World Models:</strong> New AI brains for robotics are being trained on physical simulations and sensory video streams. This gives robots an intuitive understanding of weight, gravity, and momentum, allowing them to interact smoothly with the physical world.</li>
-    <li><strong>On-Device AI (NPUs):</strong> AI data centers require massive amounts of electricity. To save power and protect privacy, developers are compressing models so they can run directly on laptops and phones. This is powered by dedicated Neural Processing Units (NPUs) built into modern computer chips, allowing for fast, offline AI.</li>
-    <li><strong>Mechanistic Interpretability:</strong> Instead of treating AI like an unpredictable "black box," researchers are building tools to audit exactly how virtual neurons trigger, turning AI safety into a predictable science.</li>
-  </ul>
-`
-  },
-  {
-    id: "why-i-started-this-blog",
-    date: "May 10, 2026",
-    title: "Why I Started This Blog",
-    tags: ["Meta", "Learning"],
-    excerpt: "A short note on why I'm writing publicly, what I plan to write about, and why accountability beats intention.",
-    featured: true,
-    body: `
-      <p>I've written over 3,000 articles professionally — on anime, tech, movies, TV. I know how to write. What I've never done is write <em>for myself</em>, in public, about the things I'm actually trying to figure out.</p>
-      <p>This blog is an attempt to fix that.</p>
-      <h2>What this is</h2>
-      <p>I'm in the middle of a career transition. Former writer, now MCA student, aspiring ML researcher. I'm learning Python, statistics, machine learning, cloud — basically rebuilding my entire skill set from scratch while carrying the weight of an MCA programme at the same time.</p>
-      <p>Writing forces me to understand things. I can fool myself into thinking I've learned something when I haven't. I cannot fool a blank page.</p>
-      <blockquote>"If you can't explain it simply, you don't understand it well enough." — someone who understood things well enough to say this.</blockquote>
-      <h2>What I'll write about</h2>
-      <p>Mostly: machine learning concepts I'm working through, study notes, honest reflections on what it's like to become technical as an adult, and occasional thoughts on writing, research, and the long game of building a career in a field you're still entering.</p>
-      <p>I won't pretend to be an expert. I'm not. I'm a student. That's the point.</p>
-      <h2>Why public?</h2>
-      <p>Accountability. Knowing someone might read this makes me more careful. It also creates a record — so future-me can look back and see how far I've come, or cringe at how wrong I was. Both outcomes are valuable.</p>
-      <p>If something here helps someone else who's on a similar path, that's a bonus I'll happily take.</p>
-    `
-  },
-  {
-    id: "gradient-descent-intuition",
-    date: "May 4, 2026",
-    title: "Gradient Descent: Building the Intuition Before the Math",
-    tags: ["ML", "Math"],
-    excerpt: "Before diving into partial derivatives, I spent a week just trying to understand what gradient descent is actually doing. Here's how I think about it now.",
-    featured: false,
-    body: `
-      <p>When I first encountered gradient descent, I did what most people do: I looked at the formula, nodded along, and moved on. A week later I realised I hadn't actually understood anything — I'd just memorised a shape.</p>
-      <p>So I went back and built the intuition from scratch. This is what I have now.</p>
-      <h2>The core idea</h2>
-      <p>You're lost in a hilly landscape, it's foggy, and you want to reach the lowest valley. You can't see the whole landscape — you can only feel the slope under your feet. Gradient descent is the strategy of always stepping in the direction that goes downhill the fastest.</p>
-      <p>In ML, the "landscape" is the loss function — a measure of how wrong your model is. The "hill" is your current parameter values. "Going downhill" means updating those parameters to reduce the loss.</p>
-      <h2>The learning rate</h2>
-      <p>How big a step do you take each time? That's the learning rate — <code>α</code>.</p>
-      <ul>
-        <li>Too large: you overshoot the valley and bounce around, never settling.</li>
-        <li>Too small: you'll get there eventually, but you'll be there for geological ages.</li>
-        <li>Just right: smooth, steady descent toward the minimum.</li>
-      </ul>
-      <p>Choosing a good learning rate is genuinely hard. Most practitioners start with something like <code>0.01</code> or <code>0.001</code> and adjust based on how training goes.</p>
-      <h2>What "gradient" actually means</h2>
-      <p>The gradient is just the slope — but in multiple dimensions at once. For a model with many parameters, the gradient tells you, for each parameter, whether increasing or decreasing it would make things better or worse.</p>
-      <p>You then move each parameter a small step in the opposite direction of the gradient. Opposite because you want to go <em>down</em>, not up.</p>
-      <h2>Where I'm at</h2>
-      <p>I can now hold the intuition comfortably. The math is coming — I'm working through the calculus piece by piece. But I've learned that understanding the <em>why</em> before the <em>how</em> makes the math land a lot better when it arrives.</p>
-    `
-  },
-  {
-    id: "first-week-ignou-statistics",
-    date: "April 28, 2026",
-    title: "First Week of Applied Statistics at IGNOU",
-    tags: ["Statistics", "Study"],
-    excerpt: "Starting a PG Diploma in Applied Statistics while already doing an MCA was either a great idea or a terrible one. Week one report.",
-    featured: false,
-    body: `
-      <p>I enrolled in IGNOU's PG Diploma in Applied Statistics because machine learning runs on statistics. You can copy-paste sklearn code without it — but you can't understand what you're doing, and I want to understand what I'm doing.</p>
-      <p>Week one is done. Here are my notes.</p>
-      <h2>The material</h2>
-      <p>We started with probability basics — sample spaces, events, axioms. Things I'd seen before in scattered YouTube videos but never studied rigorously. Having a structured syllabus helps a lot. I always knew the intuitions; now I'm learning the formalism.</p>
-      <h2>What's hard</h2>
-      <p>IGNOU is distance learning. That means self-discipline is the entire game. No one checks if you read the chapter. No lecture reminds you of the deadline. It's just you and the material.</p>
-      <p>Combined with the MCA workload, time management is the real challenge — not the content itself. So far I'm managing. Ask me again in a month.</p>
-      <h2>Why it's worth it</h2>
-      <p>Every ML concept I've encountered so far has a statistics backbone. Distributions, expectation, variance, hypothesis testing — these aren't optional extras. They're load-bearing walls. Building them properly now will pay off for years.</p>
-      <p>Week two starts Monday. Conditional probability. Let's go.</p>
-    `
+  function renderFilters() {
+    $('filters').innerHTML = '<span class="mono">Filter</span>' + tags().map(function (t) {
+      return '<button type="button" class="chip" data-tag="' + esc(t) + '" aria-pressed="' + (t === active) + '">' + esc(t) + '</button>';
+    }).join('');
   }
-];
-
-/* ══════════════════════════════════════════
-   ENGINE — no need to edit below this line
-══════════════════════════════════════════ */
-
-let activeFilter = 'All';
-
-function allTags() {
-  const set = new Set(['All']);
-  POSTS.forEach(p => p.tags.forEach(t => set.add(t)));
-  return [...set];
-}
-
-function renderFilters() {
-  const bar = document.getElementById('filterBar');
-  bar.innerHTML = '<span class="filter-label">Filter:</span>';
-  allTags().forEach(tag => {
-    const btn = document.createElement('button');
-    btn.className = 'filter-tag' + (tag === activeFilter ? ' active' : '');
-    btn.textContent = tag;
-    btn.addEventListener('click', () => {
-      activeFilter = tag;
-      renderFilters();
-      renderList();
-    });
-    bar.appendChild(btn);
-  });
-}
-
-function filteredPosts() {
-  if (activeFilter === 'All') return POSTS;
-  return POSTS.filter(p => p.tags.includes(activeFilter));
-}
-
-function renderList() {
-  const container = document.getElementById('blogList');
-  const posts = filteredPosts();
-  container.innerHTML = '';
-
-  if (posts.length === 0) {
-    container.innerHTML = '<div class="empty-state"><p>No posts in this category yet.</p></div>';
-    return;
+  function renderList() {
+    var posts = active === 'All' ? POSTS : POSTS.filter(function (p) { return p.tags.indexOf(active) >= 0; });
+    if (!posts.length) { $('posts').innerHTML = '<p class="empty">No notes with this tag yet.</p>'; return; }
+    var feat = posts.filter(function (p) { return p.featured; })[0] || posts[0];
+    var rest = posts.filter(function (p) { return p !== feat; });
+    var fmeta = '<div><div class="date">Latest · ' + esc(feat.date) + '</div><div class="mono" style="color:var(--soft);margin-top:6px">' + minutes(feat.body) + ' read</div></div>' + tagHtml(feat);
+    var html = '<a class="feature reveal" href="#' + esc(feat.id) + '">' + (feat.image
+      ? '<div class="meta img"><img src="' + esc(feat.image) + '" alt="" loading="lazy"><div class="over">' + fmeta + '</div></div>'
+      : '<div class="meta">' + fmeta + '</div>') +
+      '<div class="body"><h2>' + esc(feat.title) + '</h2><p class="excerpt" style="margin-top:14px">' + esc(feat.excerpt) + '</p><div class="more" style="margin-top:16px">read the note</div></div></a>';
+    if (rest.length) html += '<div class="grid">' + rest.map(function (p, i) {
+      var inner = '<div class="date">' + esc(p.date) + '</div><h3>' + esc(p.title) + '</h3><p class="excerpt">' + esc(p.excerpt) + '</p>' + tagHtml(p) + '<div class="more">read the note</div>';
+      return '<a class="post reveal' + (p.image ? ' with-img' : '') + '" style="animation-delay:' + (i * 70) + 'ms" href="#' + esc(p.id) + '">' +
+        (p.image ? '<img class="thumb" src="' + esc(p.image) + '" alt="" loading="lazy"><div class="pad">' + inner + '</div>' : inner) + '</a>';
+    }).join('') + '</div>';
+    $('posts').innerHTML = html;
   }
-
-  const featured = posts.find(p => p.featured) || posts[0];
-  const rest = posts.filter(p => p !== featured);
-
-  // Featured card
-  const fa = document.createElement('a');
-  fa.href = '#';
-  fa.className = 'post-featured';
-  fa.innerHTML = `
-    <div class="post-meta-col">
-      <div>
-        <p class="post-featured-label">Latest post</p>
-        <p class="post-date">${featured.date}</p>
-      </div>
-      <div class="post-tags-wrap">
-        ${featured.tags.map(t => `<span class="post-tag">${t}</span>`).join('')}
-      </div>
-    </div>
-    <div class="post-content-col">
-      <h2 class="post-title">${featured.title}</h2>
-      <p class="post-excerpt">${featured.excerpt}</p>
-      <span class="post-read-more">Read post</span>
-    </div>
-  `;
-  fa.addEventListener('click', e => { e.preventDefault(); openPost(featured.id); });
-  container.appendChild(fa);
-
-  if (rest.length === 0) return;
-
-  const grid = document.createElement('div');
-  grid.className = 'posts-grid';
-
-  rest.forEach(post => {
-    const a = document.createElement('a');
-    a.href = '#';
-    a.className = 'post-card';
-    a.innerHTML = `
-      <p class="post-date" style="margin-bottom:1rem;">${post.date}</p>
-      <h3 class="post-title">${post.title}</h3>
-      <p class="post-excerpt">${post.excerpt}</p>
-      <div class="post-tags-wrap" style="margin-top:1rem; margin-bottom:0.75rem;">
-        ${post.tags.map(t => `<span class="post-tag">${t}</span>`).join('')}
-      </div>
-      <span class="post-read-more">Read post</span>
-    `;
-    a.addEventListener('click', e => { e.preventDefault(); openPost(post.id); });
-    grid.appendChild(a);
+  $('filters').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    active = b.dataset.tag; renderFilters(); renderList();
   });
 
-  container.appendChild(grid);
-
-  // Scroll-reveal
-  document.querySelectorAll('.post-card, .post-featured').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-    setTimeout(() => {
-      el.style.opacity = '1';
-      el.style.transform = 'translateY(0)';
-    }, 60);
-  });
-}
-
-function openPost(id) {
-  const post = POSTS.find(p => p.id === id);
-  if (!post) return;
-
-  document.getElementById('listView').style.display = 'none';
-  const av = document.getElementById('articleView');
-  av.classList.add('visible');
-
-  document.getElementById('artEyebrow').innerHTML =
-    `${post.tags.join(' · ')} <span>·</span> ${post.date}`;
-  document.getElementById('artTitle').textContent = post.title;
-  document.getElementById('artMeta').innerHTML =
-    `<span>${post.date}</span><span>${post.tags.join(' · ')}</span>`;
-  document.getElementById('artBody').innerHTML = post.body;
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  history.pushState({ postId: id }, '', `#${id}`);
-  attachCursorHovers();
-}
-
-function closePost() {
-  document.getElementById('listView').style.display = '';
-  document.getElementById('articleView').classList.remove('visible');
-  history.pushState({}, '', 'blog.html');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-document.getElementById('backBtn').addEventListener('click', closePost);
-window.addEventListener('popstate', e => {
-  if (e.state && e.state.postId) {
-    openPost(e.state.postId);
-  } else {
-    closePost();
+  function show(id) {
+    var i = -1;
+    for (var k = 0; k < POSTS.length; k++) if (POSTS[k].id === id) i = k;
+    if (i < 0) { $('list').style.display = ''; $('article').classList.remove('open'); document.title = 'Field notes: the blog of Mirza Aaqib Beg'; return; }
+    var p = POSTS[i];
+    $('list').style.display = 'none'; $('article').classList.add('open');
+    $('aTitle').textContent = p.title; $('aDate').textContent = p.date; $('aTags').textContent = p.tags.join(', ');
+    $('aTime').textContent = minutes(p.body); $('aBody').innerHTML = p.body;
+    Array.prototype.forEach.call($('aBody').querySelectorAll('img'), function (im) { im.loading = 'lazy'; im.decoding = 'async'; });
+    var sheet = document.querySelector('.sheet'), hero = $('aHero');
+    if (p.image) {
+      var img = $('aImg'); img.src = p.image; img.alt = p.imageAlt || '';
+      $('aHeroTitle').textContent = p.title; $('aKicker').textContent = p.date + ' · ' + p.tags.join(', ');
+      hero.hidden = false; sheet.classList.add('has-hero');
+      [img, $('aHeroTitle'), hero.querySelector('path')].forEach(function (el) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+    } else { hero.hidden = true; sheet.classList.remove('has-hero'); }
+    var newer = POSTS[i - 1], older = POSTS[i + 1];
+    $('pager').innerHTML = (newer ? '<a href="#' + esc(newer.id) + '"><small>Newer</small>' + esc(newer.title) + '</a>' : '<span></span>') +
+      (older ? '<a href="#' + esc(older.id) + '"><small>Older</small>' + esc(older.title) + '</a>' : '');
+    document.title = p.title + ' · Mirza Aaqib Beg';
+    current = p;
+    window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
   }
-});
-
-// Open post from URL hash on load
-if (location.hash) {
-  const id = location.hash.slice(1);
-  if (POSTS.find(p => p.id === id)) {
-    openPost(id);
-  }
-}
-
-// Custom cursor
-const cursor = document.getElementById('cursor');
-document.addEventListener('mousemove', e => {
-  cursor.style.left = e.clientX + 'px';
-  cursor.style.top  = e.clientY + 'px';
-});
-
-function attachCursorHovers() {
-  document.querySelectorAll('a, button, .filter-tag, .post-card, .post-featured').forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  $('back').addEventListener('click', function () { history.pushState('', '', 'blog.html'); show(''); window.scrollTo(0, 0); });
+  $('share').addEventListener('click', function () {
+    if (!current) return;
+    var link = location.origin + (current.url || ('/blog.html#' + current.id));
+    var done = function () { $('share').textContent = 'Link copied'; setTimeout(function () { $('share').textContent = 'Copy link to this post'; }, 1800); };
+    if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) { navigator.share({ title: current.title, url: link }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function () { prompt('Copy this link:', link); });
+    else prompt('Copy this link:', link);
   });
-}
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
 
-// Init
-renderFilters();
-renderList();
-attachCursorHovers();
+  window.addEventListener('scroll', function () {
+    var open = $('article').classList.contains('open');
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    $('progress').style.width = open && h > 0 ? (window.scrollY / h * 100) + '%' : '0';
+  }, { passive: true });
+
+  renderFilters(); renderList();
+  if (location.hash) show(location.hash.slice(1));
+})();
 </script>
 </body>
 </html>
