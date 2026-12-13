@@ -1,846 +1,397 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mirza Aaqib Beg — ML Researcher & Engineer in Training | New Delhi</title>
-<meta name="description" content="Mirza Aaqib Beg is an MCA student at Bharati Vidyapeeth specialising in Cloud Computing and Data Science, building towards a career in machine learning research and engineering. Previously a prolific tech and culture writer with over 3,000 published articles.">
-<meta name="keywords" content="Mirza Aaqib Beg, MCA student, machine learning, data science, cloud computing, ML researcher, New Delhi, IGNOU, applied statistics, Gen AI, Python developer">
-<meta name="author" content="Mirza Aaqib Beg">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://heyaaqib.github.io/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirza Aaqib Beg: writer learning AI and robotics</title>
+<meta name="description" content="Mirza Aaqib Beg is a writer from New Delhi learning to build AI and robotics. Years of published articles, an MCA, a statistics diploma, and a few first builds.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<meta name="google-site-verification" content="rjqrFrpnRVbMgVjLU5A9osrHE_TeyfiFIwFHih7BAZQ" />
-<!-- Open Graph -->
-<meta property="og:title" content="Mirza Aaqib Beg — ML Researcher & Engineer in Training">
-<meta property="og:description" content="MCA student specialising in Cloud Computing and Data Science. Building towards ML research. Previously published 3,000+ articles on tech, anime, movies, and TV.">
-<meta property="og:url" content="https://heyaaqib.github.io/">
+<link rel="canonical" href="https://heyaaqib.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://heyaaqib.github.io/">
 <meta property="og:locale" content="en_IN">
-
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Mirza Aaqib Beg — ML Researcher & Engineer in Training">
-<meta name="twitter:description" content="MCA student specialising in Cloud Computing and Data Science. Building towards ML research. Previously published 3,000+ articles on tech, anime, movies, and TV.">
-
-<!-- JSON-LD Structured Data -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Mirza Aaqib Beg",
-  "url": "https://heyaaqib.github.io/",
-  "email": "heyaaqib@gmail.com",
-  "jobTitle": "MCA Student & Aspiring ML Researcher",
-  "description": "MCA student at Bharati Vidyapeeth specialising in Cloud Computing and Data Science. Pursuing a PG Diploma in Applied Statistics from IGNOU. Aspiring ML researcher and engineer.",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "New Delhi",
-    "addressCountry": "IN"
-  },
-  "alumniOf": [
-    {
-      "@type": "CollegeOrUniversity",
-      "name": "Bharati Vidyapeeth"
-    },
-    {
-      "@type": "CollegeOrUniversity",
-      "name": "Indira Gandhi National Open University"
-    }
-  ],
-  "knowsAbout": ["Machine Learning", "Python", "Cloud Computing", "Data Science", "Applied Statistics", "Generative AI"],
-  "sameAs": [
-    "https://muckrack.com/mirzaaaqibbeg",
-    "https://gamerant.com/author/mirza-aaqib-beg/",
-    "https://thecinemaholic.com/author/mirza/",
-    "https://x.com/mirzaaaqibbeg"
-  ]
-}
-</script>
-
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<meta property="og:title" content="Mirza Aaqib Beg: writer learning AI and robotics">
+<meta property="og:description" content="A writer from New Delhi learning to build AI and robotics. Field notes, first builds and published work.">
+<meta property="og:image" content="https://heyaaqib.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blueprint sketch of a robot arm turning into a humanoid robot, with the name Mirza Aaqib Beg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mirza Aaqib Beg: writer learning AI and robotics">
+<meta name="twitter:description" content="A writer from New Delhi learning to build AI and robotics. Field notes, first builds and published work.">
+<meta name="twitter:image" content="https://heyaaqib.github.io/preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg: #f5f2ec;
-    --ink: #0f0e0c;
-    --muted: #7a7570;
-    --accent: #2a5cff;
-    --card: #edeae2;
-    --border: rgba(15,14,12,0.12);
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Geist', sans-serif;
-    font-weight: 300;
-    line-height: 1.7;
-    min-height: 100vh;
-    cursor: none;
-  }
-
-  .cursor {
-    width: 10px; height: 10px;
-    background: var(--accent);
-    border-radius: 50%;
-    position: fixed;
-    pointer-events: none;
-    z-index: 9999;
-    transition: transform 0.15s ease, width 0.2s ease, height 0.2s ease;
-    transform: translate(-50%, -50%);
-  }
-  .cursor.hover { width: 36px; height: 36px; background: transparent; border: 1.5px solid var(--accent); }
-
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.5rem 3rem;
-    z-index: 100;
-    mix-blend-mode: normal;
-  }
-
-  .nav-name {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-    text-decoration: none;
-    opacity: 0;
-    animation: fadeUp 0.6s ease 0.1s forwards;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2.5rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    font-weight: 400;
-    color: var(--muted);
-    text-decoration: none;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-    opacity: 0;
-    animation: fadeUp 0.6s ease forwards;
-  }
-  .nav-links li:nth-child(1) a { animation-delay: 0.2s; }
-  .nav-links li:nth-child(2) a { animation-delay: 0.3s; }
-  .nav-links li:nth-child(3) a { animation-delay: 0.4s; }
-  .nav-links a:hover { color: var(--ink); }
-
-  .hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    align-items: center;
-    padding: 0 3rem;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .hero-left {
-    padding-right: 4rem;
-  }
-
-  .hero-eyebrow {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1.5rem;
-    opacity: 0;
-    animation: fadeUp 0.7s ease 0.3s forwards;
-  }
-
-  .hero-name {
-    font-family: 'Instrument Serif', serif;
-    font-size: clamp(3rem, 5vw, 4.5rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin-bottom: 2rem;
-    opacity: 0;
-    animation: fadeUp 0.7s ease 0.4s forwards;
-  }
-
-  .hero-name em {
-    font-style: italic;
-    color: var(--muted);
-  }
-
-  .hero-bio {
-    font-size: 15px;
-    line-height: 1.8;
-    color: var(--muted);
-    max-width: 480px;
-    opacity: 0;
-    animation: fadeUp 0.7s ease 0.55s forwards;
-  }
-
-  .hero-bio strong {
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  .hero-bio a {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-color: var(--border);
-    transition: text-decoration-color 0.2s;
-  }
-  .hero-bio a:hover { text-decoration-color: var(--ink); }
-
-  .hero-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 2rem;
-    opacity: 0;
-    animation: fadeUp 0.7s ease 0.65s forwards;
-  }
-
-  .tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    padding: 4px 12px;
-    border: 1px solid var(--border);
-    border-radius: 99px;
-    color: var(--muted);
-    letter-spacing: 0.03em;
-  }
-
-  .hero-right {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    animation: fadeIn 1s ease 0.6s forwards;
-  }
-
-  .robot-wrap {
-    position: relative;
-    width: 320px;
-    height: 380px;
-  }
-
-  .robot-wrap svg {
-    width: 100%;
-    height: 100%;
-    filter: drop-shadow(0 8px 40px rgba(42,92,255,0.08));
-  }
-
-  .float-badge {
-    position: absolute;
-    bottom: 20px;
-    right: -20px;
-    background: var(--ink);
-    color: var(--bg);
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    padding: 8px 14px;
-    border-radius: 8px;
-    white-space: nowrap;
-    animation: floatBadge 3s ease-in-out infinite;
-  }
-
-  .float-badge-2 {
-    position: absolute;
-    top: 30px;
-    left: -24px;
-    background: var(--accent);
-    color: #fff;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    padding: 8px 14px;
-    border-radius: 8px;
-    white-space: nowrap;
-    animation: floatBadge 3s ease-in-out 1.5s infinite;
-  }
-
-  section {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 6rem 3rem;
-  }
-
-  .section-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 3rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-
-  .project-card {
-    background: var(--bg);
-    padding: 2rem;
-    transition: background 0.2s;
-    cursor: none;
-  }
-
-  .project-card:hover { background: var(--card); }
-
-  .project-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 1rem;
-  }
-
-  .project-title {
-    font-family: 'Instrument Serif', serif;
-    font-size: 1.4rem;
-    margin-bottom: 0.75rem;
-    line-height: 1.2;
-  }
-
-  .project-desc {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
-  }
-
-  .project-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .stack-pill {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    padding: 3px 9px;
-    background: var(--card);
-    border-radius: 4px;
-    color: var(--muted);
-    letter-spacing: 0.02em;
-  }
-
-  .project-card:hover .stack-pill { background: var(--bg); }
-
-  .project-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    text-decoration: none;
-    margin-top: 1.25rem;
-    letter-spacing: 0.04em;
-  }
-
-  .project-link::after { content: '↗'; }
-
-  .edu-timeline {
-    position: relative;
-    padding-left: 2rem;
-  }
-
-  .edu-timeline::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 8px;
-    bottom: 8px;
-    width: 1px;
-    background: var(--border);
-  }
-
-  .edu-item {
-    position: relative;
-    margin-bottom: 3rem;
-    padding-left: 1.5rem;
-  }
-
-  .edu-item::before {
-    content: '';
-    position: absolute;
-    left: -2.1rem;
-    top: 8px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 1.5px solid var(--muted);
-  }
-
-  .edu-item.current::before { background: var(--accent); border-color: var(--accent); }
-
-  .edu-year {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-    margin-bottom: 0.4rem;
-  }
-
-  .edu-degree {
-    font-family: 'Instrument Serif', serif;
-    font-size: 1.3rem;
-    margin-bottom: 0.25rem;
-    line-height: 1.2;
-  }
-
-  .edu-school {
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  .edu-note {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    margin-top: 0.5rem;
-    padding: 4px 10px;
-    border: 1px solid rgba(42,92,255,0.25);
-    border-radius: 4px;
-    display: inline-block;
-  }
-
-  .contact-block {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-
-  .contact-intro {
-    font-family: 'Instrument Serif', serif;
-    font-size: clamp(1.8rem, 3vw, 2.6rem);
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-
-  .contact-intro em { font-style: italic; color: var(--muted); }
-
-  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
-
-  .contact-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--border);
-    text-decoration: none;
-    color: var(--ink);
-    transition: background 0.2s, border-color 0.2s;
-    border-radius: 4px;
-  }
-
-  .contact-link:hover { background: var(--card); border-color: var(--ink); }
-
-  .contact-link-label { font-size: 14px; font-weight: 400; }
-  .contact-link-val { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
-  .contact-link-arrow { font-size: 16px; opacity: 0.4; transition: opacity 0.2s, transform 0.2s; }
-  .contact-link:hover .contact-link-arrow { opacity: 1; transform: translate(3px, -3px); }
-
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 2rem 3rem;
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .footer-text {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-  }
-
-  .availability {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .dot-live {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: #22c55e;
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @keyframes floatBadge {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
-    50% { opacity: 0.8; box-shadow: 0 0 0 4px rgba(34,197,94,0); }
-  }
-
-  @keyframes eyeBlink {
-    0%, 92%, 100% { transform: scaleY(1); }
-    96% { transform: scaleY(0.1); }
-  }
-
-  @keyframes scanLine {
-    0% { transform: translateY(-100%); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: translateY(100%); opacity: 0; }
-  }
-
-  @keyframes antennaPulse {
-    0%, 100% { fill: #2a5cff; r: 4; }
-    50% { fill: #60a5fa; r: 6; }
-  }
-
-  .eye-left, .eye-right { animation: eyeBlink 4s ease-in-out infinite; transform-origin: center; }
-  .eye-right { animation-delay: 0.1s; }
-
-  @media (max-width: 768px) {
-    nav { padding: 1.25rem 1.5rem; }
-    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; gap: 3rem; text-align: center; }
-    .hero-left { padding-right: 0; }
-    .hero-bio { max-width: 100%; }
-    .hero-tags { justify-content: center; }
-    .hero-right { order: -1; }
-    .robot-wrap { width: 220px; height: 260px; }
-    section { padding: 4rem 1.5rem; }
-    .contact-block { grid-template-columns: 1fr; gap: 2rem; }
-    footer { flex-direction: column; gap: 1rem; text-align: center; }
-    .float-badge, .float-badge-2 { display: none; }
-  }
+:root{
+  --blue:#1d4ed8;--blue-deep:#1a44c2;--ink:#fff;--soft:#dbe6ff;--line:rgba(255,255,255,.45);--grid:rgba(255,255,255,.12);
+  --note:#ffe27a;--mono:'Space Mono',ui-monospace,monospace;--sans:'Space Grotesk',system-ui,sans-serif;--hand:'Caveat',cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;background-color:var(--blue);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}a:hover{color:var(--note)}
+:focus-visible{outline:3px solid var(--note);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.hand{font-family:var(--hand);color:var(--note)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--blue);padding:8px 12px;z-index:100}.skip:focus{left:8px}
+
+/* top bar */
+header.top{position:sticky;top:0;z-index:20;background:rgba(29,78,216,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+header.top .id{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-decoration:none}
+header.top nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header.top nav a{text-decoration:none;font-size:15px}
+header.top nav a.cta{background:#fff;color:var(--blue);padding:9px 16px;border-radius:99px;font-weight:700}
+header.top nav a.cta:hover{background:var(--note);color:var(--blue)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding:56px 0 40px}
+.sheet{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);margin-bottom:22px}
+h1{margin:0;font-size:clamp(44px,6vw,76px);line-height:.95;font-weight:700;letter-spacing:-.035em}
+.lede{margin:22px 0 0;font-size:19px;color:var(--soft);max-width:560px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:99px;border:2px solid #fff}
+.btn.solid{background:#fff;color:var(--blue)}.btn.solid:hover{background:var(--note);border-color:var(--note);color:var(--blue)}
+.btn.line:hover{background:rgba(255,255,255,.1);color:#fff}
+.tabs{display:flex;gap:8px;margin-top:34px;flex-wrap:wrap}
+.tab{cursor:pointer;border:1px solid var(--line);background:transparent;color:#fff;font:500 15px var(--sans);padding:10px 18px;border-radius:99px;min-height:44px}
+.tab[aria-selected=true]{background:#fff;color:var(--blue);border-color:#fff}
+.panel{border:1.5px dashed rgba(255,255,255,.65);padding:18px 20px;margin-top:12px;min-height:220px}
+.panel ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.panel li{display:flex;gap:14px;align-items:baseline}
+.panel .n{font-family:var(--mono);font-size:12px;color:var(--note);width:30px;flex:none}
+.panel b{font-size:19px;display:block}
+.panel span.d{font-size:15px;color:var(--soft)}
+.panel li{animation:rise .4s ease both}
+.panel li:nth-child(2){animation-delay:.07s}.panel li:nth-child(3){animation-delay:.14s}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* robot figure */
+.figure{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:520/640}
+.figure svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.figure .lbl{position:absolute;font-family:var(--hand);font-size:clamp(20px,2.2vw,27px);line-height:1.05;color:var(--note);opacity:0;transition:opacity .6s ease;pointer-events:none;width:38%}
+.figure .lbl small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--soft);margin-top:3px}
+.figure .stage{position:absolute;left:0;bottom:-6px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--soft)}
+.figure .bar{position:absolute;left:0;right:0;bottom:-20px;height:2px;background:rgba(255,255,255,.2)}
+.figure .bar i{display:block;height:100%;width:0;background:var(--note)}
+
+/* sections */
+main{overflow-x:clip}
+section.block{padding:90px 0 20px}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:2px solid #fff;padding-bottom:12px;margin-bottom:26px;flex-wrap:wrap}
+.shead h2{margin:0;font-size:clamp(34px,4vw,52px);line-height:1;letter-spacing:-.03em}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{position:relative;border:2px solid #fff;background:var(--blue-deep);padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.card .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--note)}
+.card h3{margin:0;font-size:28px;line-height:1.05;letter-spacing:-.02em}
+.card p{margin:0;font-size:15.5px;color:var(--soft)}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.card .tags span{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:3px 8px;border-radius:99px}
+.card a.go{margin-top:auto;font-family:var(--hand);font-size:26px;color:var(--note)}
+.card svg.corner{position:absolute;right:-1px;top:-1px;width:56px;height:56px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.draw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s ease .2s}
+.reveal.in .draw path{stroke-dashoffset:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-bottom:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.list li b{font-size:19px}
+.list li span{color:var(--soft);font-size:15px}
+.contact{border:2px solid #fff;padding:40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:30px;align-items:end;background:var(--blue-deep)}
+.contact p.big{margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.03em}
+.contact .links{display:flex;flex-direction:column;gap:10px;font-size:18px}
+footer{margin-top:90px;border-top:2px solid #fff}
+footer .tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+footer .tb div{padding:14px 16px;border-right:1px solid var(--line)}
+footer .tb div:last-child{border-right:0}
+footer .tb b{display:block;font-family:var(--sans);font-size:15px;letter-spacing:0;margin-top:4px}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  .figure{max-width:400px}
+  .grid3,.two,.contact{grid-template-columns:1fr}
+  footer .tb{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer .tb div:nth-child(2){border-right:0}
+}
+@media (max-width:560px){
+  header.top nav{gap:14px}header.top nav .hide-sm{display:none}
+  .wrap{padding:0 20px}
+  .contact{padding:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .draw path{stroke-dashoffset:0;transition:none}
+  .panel li{animation:none}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="cursor" id="cursor"></div>
-
-<nav>
-  <a href="#" class="nav-name">Mirza Aaqib Beg</a>
-  <ul class="nav-links">
-    <li><a href="#" onclick="event.preventDefault(); document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Projects</a></li>
-    <li><a href="#" onclick="event.preventDefault(); document.getElementById('education').scrollIntoView({behavior:'smooth'})">Education</a></li>
-    <li><a href="#" onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a></li>
-    <li><a href="blog.html">Blog</a></li>
-  </ul>
-</nav>
-
-<div class="hero">
-  <div class="hero-left">
-    <p class="hero-eyebrow">MCA · New Delhi, India</p>
-    <h1 class="hero-name">Mirza<br><em>Aaqib</em> Beg</h1>
-    <p class="hero-bio">
-      I'm an MCA student at <strong>Bharati Vidyapeeth</strong> specialising in <strong>Cloud Computing and Data Science</strong>, concurrently pursuing a PG Diploma in Applied Statistics from <strong>IGNOU</strong>. I'm building the technical foundation to become an <strong>ML researcher and engineer</strong>.
-      <br><br>
-      I'm currently learning Python, working through the Machine Learning Specialization, and completing IBM's Gen AI Engineer certification. My long-term goal is to pursue a <strong>research-focused Master's abroad</strong> — at the intersection of machine learning, statistics, and real-world impact.
-      <br><br>
-      Previously: wrote <strong>3,000+ articles</strong> on tech, anime, movies, and TV — including for <a href="https://gamerant.com/author/mirza-aaqib-beg/" target="_blank">Game Rant</a> and <a href="https://thecinemaholic.com/author/mirza/" target="_blank">The Cinemaholic</a>. Full writing portfolio on <a href="https://muckrack.com/mirzaaaqibbeg" target="_blank">Muck Rack</a>.
-    </p>
-    <div class="hero-tags">
-      <span class="tag">Python</span>
-      <span class="tag">Machine Learning</span>
-      <span class="tag">Gen AI</span>
-      <span class="tag">Cloud Computing</span>
-      <span class="tag">Statistics</span>
-      <span class="tag">Aspiring Researcher</span>
-    </div>
+<header class="top">
+  <div class="wrap">
+    <a class="id" href="#top">Mirza Aaqib Beg</a>
+    <nav aria-label="Main">
+      <a href="#builds">Builds</a>
+      <a href="#writing" class="hide-sm">Writing</a>
+      <a href="#education" class="hide-sm">Education</a>
+      <a href="/blog.html">Blog</a>
+      <a href="#contact" class="cta">Contact</a>
+    </nav>
   </div>
+</header>
 
-  <div class="hero-right">
-    <div class="robot-wrap">
-      <div class="float-badge-2">// learning ML daily</div>
-      <svg viewBox="0 0 320 380" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <clipPath id="screenClip">
-            <rect x="96" y="148" width="128" height="72" rx="6"/>
-          </clipPath>
-        </defs>
-
-        <!-- Antenna -->
-        <line x1="160" y1="32" x2="160" y2="62" stroke="#0f0e0c" stroke-width="2"/>
-        <circle cx="160" cy="26" r="6" fill="#2a5cff">
-          <animate attributeName="r" values="5;7;5" dur="2s" repeatCount="indefinite"/>
-          <animate attributeName="fill" values="#2a5cff;#60a5fa;#2a5cff" dur="2s" repeatCount="indefinite"/>
-        </circle>
-
-        <!-- Neck -->
-        <rect x="140" y="284" width="40" height="28" rx="4" fill="#d4d0c8"/>
-        <rect x="148" y="288" width="8" height="20" rx="2" fill="#bcb9b0"/>
-        <rect x="164" y="288" width="8" height="20" rx="2" fill="#bcb9b0"/>
-
-        <!-- Shoulders / body hint -->
-        <rect x="60" y="304" width="200" height="50" rx="16" fill="#e8e4db"/>
-        <rect x="80" y="312" width="60" height="34" rx="8" fill="#d4d0c8"/>
-        <rect x="180" y="312" width="60" height="34" rx="8" fill="#d4d0c8"/>
-        <rect x="148" y="316" width="24" height="24" rx="4" fill="#bcb9b0"/>
-        <circle cx="160" cy="328" r="5" fill="#2a5cff" opacity="0.7"/>
-
-        <!-- Head -->
-        <rect x="72" y="62" width="176" height="226" rx="24" fill="#edeae2"/>
-        <rect x="76" y="66" width="168" height="218" rx="20" fill="#f5f2ec"/>
-
-        <!-- Ear bolts -->
-        <circle cx="72" cy="158" r="10" fill="#d4d0c8" stroke="#bcb9b0" stroke-width="1"/>
-        <circle cx="72" cy="158" r="4" fill="#bcb9b0"/>
-        <circle cx="248" cy="158" r="10" fill="#d4d0c8" stroke="#bcb9b0" stroke-width="1"/>
-        <circle cx="248" cy="158" r="4" fill="#bcb9b0"/>
-
-        <!-- Forehead panel -->
-        <rect x="100" y="82" width="120" height="48" rx="8" fill="#edeae2" stroke="#d4d0c8" stroke-width="1"/>
-        <rect x="108" y="90" width="26" height="10" rx="2" fill="#2a5cff" opacity="0.8"/>
-        <rect x="140" y="90" width="16" height="10" rx="2" fill="#d4d0c8"/>
-        <rect x="162" y="90" width="16" height="10" rx="2" fill="#d4d0c8"/>
-        <rect x="108" y="106" width="70" height="4" rx="2" fill="#d4d0c8"/>
-        <rect x="182" y="106" width="30" height="4" rx="2" fill="#2a5cff" opacity="0.4"/>
-
-        <!-- Eyes background panels -->
-        <rect x="96" y="148" width="52" height="52" rx="10" fill="#0f0e0c"/>
-        <rect x="172" y="148" width="52" height="52" rx="10" fill="#0f0e0c"/>
-
-        <!-- Eyes glow -->
-        <rect x="98" y="150" width="48" height="48" rx="8" fill="#111827"/>
-        <rect x="174" y="150" width="48" height="48" rx="8" fill="#111827"/>
-
-        <!-- Iris -->
-        <circle cx="122" cy="174" r="16" fill="#1e3a8a"/>
-        <circle cx="196" cy="174" r="16" fill="#1e3a8a"/>
-
-        <!-- Pupil - blinking eyes -->
-        <g class="eye-left">
-          <circle cx="122" cy="174" r="10" fill="#2a5cff"/>
-          <circle cx="122" cy="174" r="5" fill="#0f0e0c"/>
-          <circle cx="126" cy="170" r="2" fill="#fff" opacity="0.8"/>
-        </g>
-        <g class="eye-right">
-          <circle cx="196" cy="174" r="10" fill="#2a5cff"/>
-          <circle cx="196" cy="174" r="5" fill="#0f0e0c"/>
-          <circle cx="200" cy="170" r="2" fill="#fff" opacity="0.8"/>
-        </g>
-
-        <!-- Scan line on left eye -->
-        <rect x="98" y="150" width="48" height="3" fill="#2a5cff" opacity="0.4" clip-path="url(#screenClip)">
-          <animateTransform attributeName="transform" type="translate" values="0,0;0,48;0,0" dur="3s" repeatCount="indefinite"/>
-        </rect>
-
-        <!-- Nose -->
-        <rect x="152" y="200" width="16" height="10" rx="4" fill="#d4d0c8"/>
-
-        <!-- Mouth / speaker grille -->
-        <rect x="104" y="222" width="112" height="36" rx="10" fill="#edeae2" stroke="#d4d0c8" stroke-width="1"/>
-        <rect x="112" y="230" width="8" height="20" rx="2" fill="#d4d0c8"/>
-        <rect x="124" y="230" width="8" height="20" rx="2" fill="#2a5cff" opacity="0.5"/>
-        <rect x="136" y="230" width="8" height="20" rx="2" fill="#d4d0c8"/>
-        <rect x="148" y="230" width="8" height="20" rx="2" fill="#2a5cff" opacity="0.7"/>
-        <rect x="160" y="230" width="8" height="20" rx="2" fill="#d4d0c8"/>
-        <rect x="172" y="230" width="8" height="20" rx="2" fill="#2a5cff" opacity="0.5"/>
-        <rect x="184" y="230" width="8" height="20" rx="2" fill="#d4d0c8"/>
-        <rect x="196" y="230" width="8" height="20" rx="2" fill="#d4d0c8"/>
-
-        <!-- Corner screws -->
-        <circle cx="90" cy="80" r="5" fill="#d4d0c8"/>
-        <line x1="87" y1="80" x2="93" y2="80" stroke="#bcb9b0" stroke-width="1"/>
-        <line x1="90" y1="77" x2="90" y2="83" stroke="#bcb9b0" stroke-width="1"/>
-        <circle cx="230" cy="80" r="5" fill="#d4d0c8"/>
-        <line x1="227" y1="80" x2="233" y2="80" stroke="#bcb9b0" stroke-width="1"/>
-        <line x1="230" y1="77" x2="230" y2="83" stroke="#bcb9b0" stroke-width="1"/>
-        <circle cx="90" cy="272" r="5" fill="#d4d0c8"/>
-        <line x1="87" y1="272" x2="93" y2="272" stroke="#bcb9b0" stroke-width="1"/>
-        <line x1="90" y1="269" x2="90" y2="275" stroke="#bcb9b0" stroke-width="1"/>
-        <circle cx="230" cy="272" r="5" fill="#d4d0c8"/>
-        <line x1="227" y1="272" x2="233" y2="272" stroke="#bcb9b0" stroke-width="1"/>
-        <line x1="230" y1="269" x2="230" y2="275" stroke="#bcb9b0" stroke-width="1"/>
-      </svg>
-      <div class="float-badge">MSc abroad → someday ✦</div>
+<main id="main">
+<div class="wrap" id="top">
+  <section class="hero">
+    <div>
+      <div class="sheet mono"><span>Sheet 01 / Field notes</span><span>New Delhi · Rev. 2027</span></div>
+      <h1>Writer by trade. Learning to build robots and AI.</h1>
+      <p class="lede">I'm Aaqib. I spent years writing for The Cinemaholic and Game Rant, which taught me to research, check facts and explain things clearly. Now I'm learning the technical side, and sketching my way toward AI and robotics work in 2027.</p>
+      <div class="btns">
+        <a class="btn solid" href="#builds">See what I've built</a>
+        <a class="btn line" href="mailto:heyaaqib@gmail.com">heyaaqib@gmail.com</a>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Quick look">
+        <button class="tab" role="tab" id="tab-builds" aria-controls="panel" aria-selected="true" data-tab="builds">Builds</button>
+        <button class="tab" role="tab" id="tab-writing" aria-controls="panel" aria-selected="false" data-tab="writing" tabindex="-1">Writing</button>
+        <button class="tab" role="tab" id="tab-education" aria-controls="panel" aria-selected="false" data-tab="education" tabindex="-1">Education</button>
+      </div>
+      <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-builds"><ol id="panelList"></ol></div>
     </div>
-  </div>
+
+    <div>
+      <div class="figure" id="figure" role="img" aria-label="A blueprint drawing of a single robot arm that slowly turns into a full humanoid robot. Labels: the arm is writing, the legs are statistics and Python, the core is machine learning, and the head is robotics, the 2027 goal.">
+        <svg viewBox="0 0 520 640" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M90 600 H430" stroke="rgba(255,255,255,.55)" stroke-dasharray="5 7"/>
+            <g id="base"><path d="M230 600 H370 M252 600 V576 H348 V600"/></g>
+            <g id="parts">
+              <path data-p="legs" pathLength="1" d="M226 352 L222 462 L244 462 L250 352 Z M222 472 L218 572 L240 572 L244 472 Z M270 352 L276 462 L298 462 L294 352 Z M276 472 L280 572 L302 572 L298 472 Z"/>
+              <path data-p="knees" pathLength="1" d="M241 467 a8 8 0 1 0 -16 0 a8 8 0 1 0 16 0 M295 467 a8 8 0 1 0 -16 0 a8 8 0 1 0 16 0"/>
+              <path data-p="feet" pathLength="1" d="M204 580 H246 L250 594 H200 Z M274 580 H316 L320 594 H270 Z"/>
+              <path data-p="pelvis" pathLength="1" d="M220 330 H300 L292 356 H228 Z"/>
+              <path data-p="torso" pathLength="1" d="M194 198 H326 L308 326 H212 Z"/>
+              <path data-p="core" pathLength="1" d="M278 252 a18 18 0 1 0 -36 0 a18 18 0 1 0 36 0 M232 292 H288 M238 308 H282"/>
+              <path data-p="neck" pathLength="1" d="M250 170 V198 M270 170 V198"/>
+              <path data-p="larm" pathLength="1" d="M202 205 a12 12 0 1 0 -24 0 a12 12 0 1 0 24 0 M181 216 L159 288 L175 292 L197 220 Z M159 298 L155 368 L171 368 L175 298 Z M173 380 a10 10 0 1 0 -20 0 a10 10 0 1 0 20 0"/>
+              <g id="headg"><path data-p="head" pathLength="1" d="M226 96 Q226 76 246 76 H274 Q294 76 294 96 V146 Q294 166 274 166 H246 Q226 166 226 146 Z M260 76 V60 M265 54 a5 5 0 1 0 -10 0 a5 5 0 1 0 10 0"/>
+              <path data-p="visor" pathLength="1" d="M238 112 H282 V128 H238 Z"/>
+              <rect id="eyes" x="240" y="114" width="40" height="12" fill="#ffe27a" stroke="none" opacity="0"/></g>
+            </g>
+            <g id="arm">
+              <path id="armPath" pathLength="1"/>
+              <circle id="jBase" r="14"/><circle id="jElbow" r="11"/><circle id="jHand" r="6"/>
+            </g>
+          </g>
+        </svg>
+        <div class="lbl" id="l1" style="left:0;top:40%">one arm: writing<small>the tool I already have</small></div>
+        <div class="lbl" id="l2" style="left:0;top:70%">legs: statistics + Python<small>MCA · IGNOU diploma</small></div>
+        <div class="lbl" id="l3" style="left:62%;top:58%">core: machine learning<small>learning now</small></div>
+        <div class="lbl" id="l4" style="left:62%;top:5%">head: robotics<small>the 2027 goal</small></div>
+        <div class="stage" id="stage">Assembly in progress</div>
+        <div class="bar"><i id="barI"></i></div>
+      </div>
+    </div>
+  </section>
 </div>
 
-<!-- Projects -->
-<section id="projects">
-  <p class="section-label">Projects</p>
-  <div class="projects-grid">
-    <div class="project-card">
-      <p class="project-num">001</p>
-      <h3 class="project-title">AQI Dashboard<br>for Delhi</h3>
-      <p class="project-desc">A cloud-deployed web app that visualises Delhi's air quality index trends and predicts tomorrow's AQI using a machine learning model trained on real government data.</p>
-      <div class="project-stack">
-        <span class="stack-pill">Python</span>
-        <span class="stack-pill">Streamlit</span>
-        <span class="stack-pill">scikit-learn</span>
-        <span class="stack-pill">Plotly</span>
-        <span class="stack-pill">Pandas</span>
-      </div>
-      <a href="https://aqi-dashboard-delhi.streamlit.app" class="project-link">View live app</a>
-    </div>
-    <div class="project-card">
-      <p class="project-num">002</p>
-      <h3 class="project-title">Masters AI<br>Admission Guide</h3>
-      <p class="project-desc">A vibe-coded interactive guide covering 600+ Master's programs in AI across 25+ countries — built entirely with AI assistance. Covers fees, QS rankings, admission requirements, scholarships, and application timelines. Cross-verify before use.</p>
-      <div class="project-stack">
-        <span class="stack-pill">HTML</span>
-        <span class="stack-pill">Vibe-coded</span>
-        <span class="stack-pill">AI-assisted</span>
-        <span class="stack-pill">Research</span>
-      </div>
-      <a href="https://heyaaqib.github.io/masters-ai-admission-guide/" class="project-link">View guide</a>
-    </div>
-    <div class="project-card">
-      <p class="project-num">003</p>
-      <h3 class="project-title">ResearchMatch: AI PhD<br>Intelligence Engine</h3>
-      <p class="project-desc">A Decision Support System (DSS) tracking 66 global AI fellowships. Features a 10-question matching engine using a Three-Matrix Logic (D×A×F) to provide realistic admission recommendations and ROI analytics.</p>
-      <div class="project-stack">
-        <span class="stack-pill">Vanilla JS</span>
-        <span class="stack-pill">CSS3</span>
-        <span class="stack-pill">Algorithmic Matching</span>
-      </div>
-      <a href="https://heyaaqib.github.io/ResearchMatch/" class="project-link" target="_blank">View live project</a>
-    </div>
-    <div class="project-card">
-      <p class="project-num">003</p>
-      <h3 class="project-title">More projects<br><em style="font-family:'Instrument Serif',serif; font-style:italic; color:var(--muted);">coming soon</em></h3>
-      <p class="project-desc">Currently building my foundation in Python, machine learning, and cloud computing. New projects will be added here as they are completed.</p>
-      <div class="project-stack">
-        <span class="stack-pill">In progress</span>
-      </div>
-    </div>
+<section class="block wrap" id="builds">
+  <div class="shead"><h2>Builds</h2><span class="mono">Sheet 02 · three so far</span></div>
+  <div class="grid3">
+    <article class="card reveal">
+      <svg class="corner draw" viewBox="0 0 56 56" aria-hidden="true"><path pathLength="1" d="M56 0 V56 M0 0 H56 M20 0 V20 H56" fill="none" stroke="#ffe27a" stroke-width="2"/></svg>
+      <div class="k">Build 01 · Live</div>
+      <h3>ResearchMatch</h3>
+      <p>A free finder for funded AI, ML and robotics PhDs, made for Indian applicants. It lists 65 programmes, each checked against its official page, and filters them by eligibility rules before scoring fit, deadlines and pay after official living costs. Built with AI assistance and tested against 150 cases.</p>
+      <div class="tags"><span>JavaScript</span><span>Data checking</span><span>Matching rules</span></div>
+      <a class="go" href="https://heyaaqib.github.io/ResearchMatch/">open it</a>
+    </article>
+    <article class="card reveal">
+      <svg class="corner draw" viewBox="0 0 56 56" aria-hidden="true"><path pathLength="1" d="M56 0 V56 M0 0 H56 M20 0 V20 H56" fill="none" stroke="#ffe27a" stroke-width="2"/></svg>
+      <div class="k">Build 02 · Machine learning</div>
+      <h3>Delhi AQI dashboard</h3>
+      <p>My first machine learning project: a web app that charts Delhi's air quality and predicts the next day's AQI from public government data.</p>
+      <div class="tags"><span>Python</span><span>scikit-learn</span><span>Streamlit</span><span>Plotly</span></div>
+      <a class="go" href="https://aqi-dashboard-delhi.streamlit.app/">view the app</a>
+    </article>
+    <article class="card reveal">
+      <svg class="corner draw" viewBox="0 0 56 56" aria-hidden="true"><path pathLength="1" d="M56 0 V56 M0 0 H56 M20 0 V20 H56" fill="none" stroke="#ffe27a" stroke-width="2"/></svg>
+      <div class="k">Build 03 · Guide</div>
+      <h3>Master's in AI guide</h3>
+      <p>An interactive guide to 600+ AI master's programmes in 25+ countries: fees, rankings, requirements, scholarships and timelines. Built with AI assistance, so please cross-check details with each university.</p>
+      <div class="tags"><span>HTML</span><span>Research</span><span>AI-assisted</span></div>
+      <a class="go" href="https://heyaaqib.github.io/masters-ai-admission-guide/">open the guide</a>
+    </article>
+  </div>
+  <p class="hand" style="font-size:26px;margin:18px 0 0">more coming as I finish them</p>
+</section>
+
+<section class="block wrap" id="writing">
+  <div class="shead"><h2>Writing</h2><span class="mono">Sheet 03 · where I started</span></div>
+  <div class="two reveal">
+    <p style="margin:0;font-size:20px;line-height:1.55">Before code, I wrote. Years of articles on tech, anime, film and TV taught me to dig for the real source, check it twice, and explain it so anyone can follow. That's the habit I'm bringing to AI and robotics. I'm now writing about AI and technology too.</p>
+    <ul class="list">
+      <li><b><a href="https://thecinemaholic.com/author/mirza/">The Cinemaholic</a></b><span>Author page</span></li>
+      <li><b><a href="https://gamerant.com/author/mirza-aaqib-beg/">Game Rant</a></b><span>Author page</span></li>
+      <li><b><a href="https://muckrack.com/mirzaaaqibbeg">Muck Rack</a></b><span>Full portfolio</span></li>
+      <li><b><a href="https://aaqib-journalism.github.io">Tech writing</a></b><span>New pieces on AI</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- Education -->
-<section id="education">
-  <p class="section-label">Educational background</p>
-  <div class="edu-timeline">
-
-    <div class="edu-item current">
-      <h3 class="edu-degree">Master of Computer Applications (MCA)</h3>
-      <p class="edu-school">Bharati Vidyapeeth, New Delhi · Specialisation in Cloud Computing & Data Science</p>
-      <span class="edu-note">Currently enrolled · EQF Level 7</span>
-    </div>
-
-    <div class="edu-item current">
-      <h3 class="edu-degree">PG Diploma in Applied Statistics</h3>
-      <p class="edu-school">Indira Gandhi National Open University (IGNOU), New Delhi</p>
-      <span class="edu-note">Concurrent enrolment · Building statistical foundations for ML research</span>
-    </div>
-
-    <div class="edu-item" style="margin-bottom:0;">
-      <h3 class="edu-degree">Class XII · Science</h3>
-      <p class="edu-school">Govt. Boys Sr. Sec. School, New Delhi · CBSE · 83% (Best Four)</p>
-    </div>
-
-
-
-  </div>
+<section class="block wrap" id="education">
+  <div class="shead"><h2>Education</h2><span class="mono">Sheet 04 · the foundation</span></div>
+  <ul class="list reveal">
+    <li><b>Master of Computer Applications (MCA)</b><span>Bharati Vidyapeeth, New Delhi · Specialisation in cloud computing and data science</span></li>
+    <li><b>PG Diploma in Applied Statistics</b><span>IGNOU, New Delhi · Specialisation in biostatistics</span></li>
+  </ul>
 </section>
 
-<!-- Contact -->
-<section id="contact">
-  <p class="section-label">Contact</p>
-  <div class="contact-block">
+<section class="block wrap" id="contact">
+  <div class="contact reveal">
     <div>
-      <h2 class="contact-intro">Let's talk<br><em>research, ML,</em><br>or just Python.</h2>
+      <div class="mono" style="color:var(--note);margin-bottom:12px">Sheet 05 · Contact</div>
+      <p class="big">If you work in AI or robotics and need someone who writes clearly and learns fast, I'd like to hear from you.</p>
+      <p style="margin:14px 0 0;color:var(--soft)">Open to entry-level roles, internships, research assistant work and technical writing.</p>
     </div>
-    <div class="contact-links">
-      <a href="mailto:heyaaqib@gmail.com" class="contact-link">
-        <span class="contact-link-label">Email</span>
-        <span class="contact-link-val">heyaaqib@gmail.com</span>
-        <span class="contact-link-arrow">↗</span>
-      </a>
-      <a href="https://github.com" target="_blank" class="contact-link">
-        <span class="contact-link-label">GitHub</span>
-        <span class="contact-link-val">github.com/heyaaqib</span>
-        <span class="contact-link-arrow">↗</span>
-      </a>
-
+    <div class="links">
+      <a href="mailto:heyaaqib@gmail.com">heyaaqib@gmail.com</a>
+      <a href="https://github.com/heyaaqib">github.com/heyaaqib</a>
+      <a href="https://muckrack.com/mirzaaaqibbeg">Muck Rack</a>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
-  <p class="footer-text">© 2026 Mirza Aaqib Beg · New Delhi, India</p>
-  <div class="availability">
-    <span class="dot-live"></span>
-    Open to research collaborations & opportunities
+  <div class="wrap tb" style="padding:0">
+    <div>Drawn by<b>Mirza Aaqib Beg</b></div>
+    <div>Location<b>New Delhi, India</b></div>
+    <div>Status<b style="color:var(--note)">Learning, building</b></div>
+    <div>Revision<b id="year">2027</b></div>
   </div>
 </footer>
 
 <script>
-  const cursor = document.getElementById('cursor');
-  let mx = 0, my = 0;
+(function () {
+  'use strict';
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('year').textContent = String(Math.max(2027, new Date().getFullYear()));
 
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx + 'px';
-    cursor.style.top = my + 'px';
-  });
-
-  document.querySelectorAll('a, button, .project-card, .nav-links a').forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-  });
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
+  /* ---------- quick-look tabs ---------- */
+  var DATA = {
+    builds: [
+      ['01', 'ResearchMatch', 'Funded AI, ML and robotics PhDs for Indian applicants. 65 programmes, each sourced.', '#builds'],
+      ['02', 'Delhi AQI dashboard', 'My first ML model: tomorrow’s air quality from public data.', '#builds'],
+      ['03', 'Master’s in AI guide', '600+ programmes in 25+ countries. Built with AI help; cross-check.', '#builds']
+    ],
+    writing: [
+      ['A', 'The Cinemaholic and Game Rant', 'Years of articles on tech, anime, film and TV.', '#writing'],
+      ['B', 'Muck Rack', 'My published work in one place.', '#writing'],
+      ['C', 'Tech writing', 'New pieces on AI and technology.', '#writing']
+    ],
+    education: [
+      ['01', 'Master of Computer Applications (MCA)', 'Bharati Vidyapeeth, New Delhi. Cloud computing and data science.', '#education'],
+      ['02', 'PG Diploma in Applied Statistics', 'IGNOU, New Delhi. Biostatistics.', '#education']
+    ]
+  };
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var list = document.getElementById('panelList'), panel = document.getElementById('panel');
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function show(key) {
+    tabs.forEach(function (t) { var on = t.dataset.tab === key; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) panel.setAttribute('aria-labelledby', t.id); });
+    list.innerHTML = DATA[key].map(function (r) { return '<li><span class="n">' + esc(r[0]) + '</span><div><b><a href="' + r[3] + '" style="text-decoration:none">' + esc(r[1]) + '</a></b><span class="d">' + esc(r[2]) + '</span></div></li>'; }).join('');
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t.dataset.tab); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      n.focus(); show(n.dataset.tab);
     });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.project-card, .edu-item, .contact-link').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
   });
+  show('builds');
+
+  /* ---------- reveal on scroll ---------- */
+  var rev = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !REDUCED) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 });
+    rev.forEach(function (el) { io.observe(el); });
+  } else { rev.forEach(function (el) { el.classList.add('in'); }); }
+
+  /* ---------- arm to humanoid ---------- */
+  var T = 18;                       // seconds per loop
+  var $ = function (id) { return document.getElementById(id); };
+  var armPath = $('armPath'), jB = $('jBase'), jE = $('jElbow'), jH = $('jHand');
+  var base = $('base'), headg = $('headg'), eyes = $('eyes'), parts = $('parts');
+  var P = {};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function (el) { P[el.dataset.p] = el; el.style.strokeDasharray = '1'; el.style.strokeDashoffset = '1'; });
+  var L = [$('l1'), $('l2'), $('l3'), $('l4')], stage = $('stage'), bar = $('barI');
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var span = function (t, a, b) { return ease((t - a) / (b - a)); };
+  var mix = function (a, b, u) { return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; };
+  // arm joints: industrial pose -> humanoid right arm
+  var B0 = [300, 560], E0 = [286, 382], H0 = [404, 292];
+  var B1 = [326, 206], E1 = [372, 282], H1 = [414, 196];
+  function link(a, b, w) {
+    var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1, nx = -dy / len * w, ny = dx / len * w;
+    return 'M' + (a[0] + nx) + ' ' + (a[1] + ny) + ' L' + (b[0] + nx) + ' ' + (b[1] + ny) + ' L' + (b[0] - nx) + ' ' + (b[1] - ny) + ' L' + (a[0] - nx) + ' ' + (a[1] - ny) + ' Z';
+  }
+  function gripper(e, h, open) {
+    var dx = h[0] - e[0], dy = h[1] - e[1], len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, nx = -uy, ny = ux, s = 7 + open * 5;
+    var a = [h[0] + nx * s, h[1] + ny * s], b = [h[0] - nx * s, h[1] - ny * s];
+    return ' M' + a[0] + ' ' + a[1] + ' L' + (a[0] + ux * 24) + ' ' + (a[1] + uy * 24) + ' M' + b[0] + ' ' + b[1] + ' L' + (b[0] + ux * 24) + ' ' + (b[1] + uy * 24);
+  }
+  var LABELS = [[0, 6.2], [7.6, 16], [9.4, 16], [11.4, 16]];
+  var STAGES = [[0, 'Stage 1 · one arm'], [4, 'Stage 2 · reassigning the arm'], [6.2, 'Stage 3 · legs and core'], [9.6, 'Stage 4 · second arm, head'], [12, 'Assembled, for now'], [16.2, 'Resetting the drawing']];
+  function frame(t) {
+    var u = span(t, 4, 8);                         // morph arm -> right arm
+    var sway = t < 4 ? Math.sin(t * 1.6) * .5 : 0;
+    var alive = t > 12 && t < 16.2 ? (t - 12) : 0;
+    var wave = alive ? Math.sin(alive * 5) * 14 : 0;
+    var b = mix(B0, B1, u), e = mix(E0, E1, u), h = mix(H0, H1, u);
+    e = [e[0] + sway * 10, e[1]]; h = [h[0] + sway * 22 + wave, h[1] + sway * 6 - Math.abs(wave) * .4];
+    var d = link(b, e, 10 - u * 2) + ' ' + link(e, h, 8 - u * 1.5) + gripper(e, h, alive ? (Math.sin(alive * 3) + 1) / 2 : .4);
+    armPath.setAttribute('d', d);
+    jB.setAttribute('cx', b[0]); jB.setAttribute('cy', b[1]); jB.setAttribute('r', 14 - u * 2);
+    jE.setAttribute('cx', e[0]); jE.setAttribute('cy', e[1]);
+    jH.setAttribute('cx', h[0]); jH.setAttribute('cy', h[1]);
+    armPath.style.strokeDasharray = '1'; armPath.style.strokeDashoffset = String(1 - span(t, 0, 2.2));
+    var jo = span(t, .8, 2.2); jB.style.opacity = jE.style.opacity = jH.style.opacity = jo;
+    base.style.opacity = String(span(t, 0, 1.4) * (1 - span(t, 4, 6.5)));
+    var draw = { legs: [6.2, 7.8], knees: [7.4, 8], feet: [7, 8], pelvis: [7.6, 8.6], torso: [8.2, 9.6], core: [9.2, 10.2], neck: [9.6, 10.2], larm: [9.8, 11.2], head: [10.6, 12], visor: [11.4, 12.2] };
+    for (var k in draw) P[k].style.strokeDashoffset = String(1 - span(t, draw[k][0], draw[k][1]));
+    eyes.setAttribute('opacity', alive ? (Math.sin(alive * 2.4) > -.85 ? '.9' : '0') : String(span(t, 12, 12.5) * .9));
+    headg.setAttribute('transform', alive ? 'translate(0 ' + (Math.sin(alive * 1.6) * 3).toFixed(2) + ') rotate(' + (Math.sin(alive * 1.1) * 3).toFixed(2) + ' 260 160)' : '');
+    var fade = 1 - span(t, 16.2, 17.6);
+    parts.style.opacity = $('arm').style.opacity = String(fade);
+    L.forEach(function (el, i) { var r = LABELS[i]; el.style.opacity = (t > r[0] && t < r[1]) ? '1' : '0'; });
+    var s = STAGES[0][1]; STAGES.forEach(function (x) { if (t >= x[0]) s = x[1]; }); stage.textContent = s;
+    bar.style.width = (clamp(t / 12) * 100).toFixed(1) + '%';
+  }
+  if (REDUCED) { frame(13.2); stage.textContent = 'Arm to humanoid, a work in progress'; return; }
+  var start = null, raf = 0, running = false, offset = 0, pausedAt = 0;
+  function loop(now) {
+    if (start === null) start = now;
+    var t = ((now - start - offset) / 1000) % T;
+    frame(t); raf = requestAnimationFrame(loop);
+  }
+  function play() { if (running) return; running = true; if (pausedAt) { offset += performance.now() - pausedAt; pausedAt = 0; } raf = requestAnimationFrame(loop); }
+  function pause() { if (!running) return; running = false; cancelAnimationFrame(raf); pausedAt = performance.now(); }
+  var fig = $('figure'), visible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; visible && !document.hidden ? play() : pause(); }).observe(fig);
+  document.addEventListener('visibilitychange', function () { document.hidden ? pause() : (visible && play()); });
+  frame(0); play();
+})();
 </script>
 </body>
 </html>
